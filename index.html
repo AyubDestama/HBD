@@ -4,20 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Happy Birthday ARA</title>
+    <!-- Jalur koneksi langsung ke file CSS di folder yang sama -->
     <link rel="stylesheet" href="style.css">
-    <!-- Mengambil font estetik dari Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <!-- Efek Taburan Confetti -->
+    <!-- Efek Taburan Dots/Confetti dari Palette Turtle -->
     <div class="confetti-container">
-        <div class="confetti" style="left: 10%; background-color: #4CAF50; animation-delay: 0s;"></div>
-        <div class="confetti" style="left: 25%; background-color: #FFC107; animation-delay: 1.5s;"></div>
-        <div class="confetti" style="left: 40%; background-color: #2196F3; animation-delay: 0.7s;"></div>
-        <div class="confetti" style="left: 55%; background-color: #FF5722; animation-delay: 2.2s;"></div>
-        <div class="confetti" style="left: 70%; background-color: #9C27B0; animation-delay: 1.1s;"></div>
-        <div class="confetti" style="left: 85%; background-color: #00BCD4; animation-delay: 1.8s;"></div>
+        <div class="dot" style="left: 15%; top: 20%; background-color: #4CAF50; transform: scale(1.2);"></div>
+        <div class="dot" style="left: 80%; top: 15%; background-color: #FFC107; transform: scale(0.8);"></div>
+        <div class="dot" style="left: 75%; top: 60%; background-color: #2196F3; transform: scale(1.1);"></div>
+        <div class="dot" style="left: 20%; top: 75%; background-color: #FF5722; transform: scale(0.9);"></div>
+        <div class="dot" style="left: 45%; top: 85%; background-color: #9C27B0; transform: scale(1.3);"></div>
+        <div class="dot" style="left: 85%; top: 40%; background-color: #00BCD4; transform: scale(0.7);"></div>
+        <div class="dot" style="left: 10%; top: 45%; background-color: #009688; transform: scale(1.0);"></div>
     </div>
 
     <div class="container">
@@ -27,9 +28,9 @@
             <h2>Ara</h2>
         </div>
 
-        <!-- Struktur Kue 3 Tingkat -->
+        <!-- Struktur Kue Berlapis -->
         <div class="cake">
-            <!-- Barisan Lilin (5 Lilin sesuai kode Python) -->
+            <!-- 5 Lilin (Sesuai susunan candle_positions) -->
             <div class="candles">
                 <div class="candle c1"><div class="flame"></div></div>
                 <div class="candle c2"><div class="flame"></div></div>
@@ -38,16 +39,20 @@
                 <div class="candle c5"><div class="flame"></div></div>
             </div>
 
-            <!-- Tingkat Atas (Cokelat) -->
+            <!-- Lapisan Atas (Brown) -->
             <div class="layer layer-top">
-                <div class="cream-drip"></div>
+                <div class="layer-top-ellipse"></div>
             </div>
             
-            <!-- Tingkat Tengah (Kuning) -->
-            <div class="layer layer-middle"></div>
+            <!-- Lapisan Tengah (Yellow) -->
+            <div class="layer layer-middle">
+                <div class="layer-middle-ellipse"></div>
+            </div>
             
-            <!-- Tingkat Bawah (Hijau) -->
-            <div class="layer layer-bottom"></div>
+            <!-- Lapisan Bawah (Green) -->
+            <div class="layer layer-bottom">
+                <div class="layer-bottom-ellipse"></div>
+            </div>
         </div>
     </div>
 
