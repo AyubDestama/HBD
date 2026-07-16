@@ -27,7 +27,6 @@
             padding: 10px;
         }
         
-        /* Kontainer Utama bertindak sebagai Flexbox Vertikal Statis */
         .main-wrapper {
             display: flex !important;
             flex-direction: column !important;
@@ -38,30 +37,33 @@
             height: 100%;
         }
 
-        /* Teks diletakkan di ruang atas secara mandiri agar tidak mungkin menabrak kanvas */
+        /* ==========================================================================
+           TEKS UCAPAN OTOMATIS KECIL DI ANDROID / MOBILE
+           ========================================================================== */
         .html-greeting {
             text-align: center;
             font-family: 'Berkshire Swash', cursive;
             width: 100%;
-            margin-bottom: -30px; /* Menarik kanvas agar proporsional */
+            margin-bottom: -20px;
             z-index: 20;
         }
 
+        /* Ukuran khusus Android / HP Layar Kecil */
         .html-greeting h1 {
-            font-size: 2.5rem;
+            font-size: 1.8rem !important; /* Dikecilkan agar tidak pecah/numpuk di Android */
             color: #111111;
             line-height: 1.2;
             opacity: 0;
-            text-shadow: 2px 2px 0px #fffdf4;
+            text-shadow: 1.5px 1.5px 0px #fffdf4;
         }
 
         .html-greeting h2 {
-            font-size: 3.2rem;
+            font-size: 2.3rem !important; /* Lebih kecil dan pas dengan skala kue di HP */
             color: #111111;
             line-height: 1.1;
             margin-top: 5px;
             opacity: 0;
-            text-shadow: 2px 2px 0px #fffdf4;
+            text-shadow: 1.5px 1.5px 0px #fffdf4;
         }
 
         /* Kelas animasi masuk bouncy */
@@ -72,7 +74,7 @@
         @keyframes bounceInDown {
             0% {
                 opacity: 0;
-                transform: translateY(-60px) scale(0.9);
+                transform: translateY(-40px) scale(0.9);
             }
             60% {
                 opacity: 1;
@@ -98,27 +100,39 @@
             display: block !important;
             width: 100% !important;
             height: auto !important;
-            max-width: 420px;
+            max-width: 360px; /* Disesuaikan sedikit lebih kecil agar aman di Android */
         }
 
+        /* ==========================================================================
+           SETELAN KHUSUS DEKSTOP / LAPTOP (TETAP AMAN DAN BESAR)
+           ========================================================================== */
         @media (min-width: 768px) {
-            .main-wrapper { max-width: 650px; }
-            .html-greeting h1 { font-size: 3.5rem; }
-            .html-greeting h2 { font-size: 4.5rem; }
-            #mycanvas canvas { max-width: 600px; }
+            .main-wrapper { 
+                max-width: 650px; 
+            }
+            .html-greeting {
+                margin-bottom: -30px;
+            }
+            .html-greeting h1 { 
+                font-size: 3.5rem !important; 
+            }
+            .html-greeting h2 { 
+                font-size: 4.5rem !important; 
+            }
+            #mycanvas canvas { 
+                max-width: 600px; 
+            }
         }
     </style>
 </head>
 <body>
 
     <div class="main-wrapper">
-        <!-- Teks pembungkus statis -->
         <div class="html-greeting">
             <h1 id="hbd-text">Happy Birthday</h1>
             <h2 id="ara-text">Ara</h2>
         </div>
 
-        <!-- Wadah Rendering Python Turtle -->
         <div id="canvas-container">
             <div id="mycanvas"></div>
         </div>
@@ -154,7 +168,6 @@ pen.pensize(3)
 pen.speed(0)
 pen.hideturtle()
 
-# Setelan tracer seimbang agar goresan turtle kelihatan bergerak cepat di web
 screen.tracer(8)
 screen.delay(0)
 
@@ -245,7 +258,6 @@ def add_dots(t, count, x_min, x_max, y_min, y_max, size_min, size_max):
         t.pendown()
         t.dot(random.randint(size_min, size_max), random.choice(colors))
 
-# Di-render agak turun ke bawah di dalam sistem koordinat kanvas internal
 draw_cake_layer(pen, 150, 60, "white", color_palette["light_green"], -100)
 
 pen.penup()
@@ -395,7 +407,6 @@ screen.update()
             Sk.misceval.asyncToPromise(function() {
                 return Sk.importMainWithBody("<stdin>", false, pythonCode, true);
             }).then(function() {
-                // Memicu animasi teks HANYA SETELAH Turtle selesai berproses
                 document.getElementById('hbd-text').classList.add('animate-text');
                 setTimeout(function() {
                     document.getElementById('ara-text').classList.add('animate-text');
